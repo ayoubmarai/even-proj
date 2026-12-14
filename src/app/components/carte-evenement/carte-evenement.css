@@ -1,0 +1,8 @@
+.event-card{
+    display: flex;
+    flex-direction: column;
+    border: 2px solid grey;
+    margin: 1em;
+    padding: 2em;
+    width: 25em;
+}

@@ -1,0 +1,7 @@
+<span class="event-card">
+    <p>Titre : {{ event().titre }}</p>
+    <p>Club : {{ event().club }}</p>
+    <p>Date : {{ event().date | date }}</p>
+    <p>Lieu : {{ event().lieu }}</p>
+    <p>{{ event().gratuit ? 'Gratiuit' : 'Payant' }}</p>
+</span>

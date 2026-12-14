@@ -1,0 +1,5 @@
+<div class="listes-cartes">
+    @for (event of events(); track event.id) {
+        <app-carte-evenement [event]="event" /> 
+    }
+</div>
