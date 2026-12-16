@@ -1,5 +1,18 @@
-<div class="listes-cartes">
-    @for (event of events(); track event.id) {
-        <app-carte-evenement [event]="event" /> 
+<div class="liste-page">
+
+  <h3> <i class="bi bi-star"></i> Favoris : {{ nbFavori() }}</h3>
+  <div class="listes-cartes">
+    @for (event of events() | filter:recherche; track event.id) {
+      <app-carte-evenement (favori)="favoriAjoute($event)" [event]="event" />
+    } @empty {
+      <p>Aucun événement ne correspond à votre recherche</p>
     }
+  </div>
+  <div>
+      <input [(ngModel)]="recherche" type="text">
+      <select  name="critere" id="critere">
+        <option value="asc">ASC</option>
+        <option value="desc">DESC</option>
+      </select>
+  </div>
 </div>

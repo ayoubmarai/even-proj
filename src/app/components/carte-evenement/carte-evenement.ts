@@ -1,4 +1,4 @@
-import { Component, input, Input } from '@angular/core';
+import { Component, input, Input, output } from '@angular/core';
 import { Evenement } from '../../modeles/evenement';
 import { DatePipe } from '@angular/common';
 
@@ -10,4 +10,13 @@ import { DatePipe } from '@angular/common';
 })
 export class CarteEvenement {
   event = input.required<Evenement>();
+  favori = output<number>()
+
+  estPasse(){
+    return this.event().date.getTime() < Date.now();
+  }
+
+  ajouterFavori(){
+    this.favori.emit(this.event().id)
+  }
 }

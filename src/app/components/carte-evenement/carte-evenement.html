@@ -1,7 +1,40 @@
-<span class="event-card">
-    <p>Titre : {{ event().titre }}</p>
-    <p>Club : {{ event().club }}</p>
-    <p>Date : {{ event().date | date }}</p>
-    <p>Lieu : {{ event().lieu }}</p>
-    <p>{{ event().gratuit ? 'Gratiuit' : 'Payant' }}</p>
-</span>
+<article class="event-card" [class.termine]="estPasse()">
+  <span class="event-text">
+    <h3>{{ event().titre }}</h3>
+
+    <p><i class="bi bi-calendar-event"></i> {{ event().date | date: 'EEE d MMM yyyy, HH:mm' }}</p>
+    <p><i class="bi bi-geo-alt"></i> {{ event().lieu }}</p>
+    <p><i class="bi bi-people"></i> {{ event().club }}</p>
+
+    <p>
+      @if (event().gratuit) {
+        <i class="bi bi-gift"></i> Gratuit
+      } @else {
+        <i class="bi bi-cash"></i> Payant
+      }
+    </p>
+
+    @if (estPasse()) {
+      <span class="termine-label"> <i class="bi bi-clock-history"></i> Terminé </span>
+    }
+
+    <button class="favori-btn" (click)="ajouterFavori()">
+      <i class="bi bi-star"></i> Ajouter aux favoris
+    </button>
+  </span>
+
+  @switch (event().categorie) {
+    @case ('atelier') {
+      <p class="badge badge-atelier">Atelier</p>
+    }
+    @case ('competition') {
+      <p class="badge badge-competition">Compétition</p>
+    }
+    @case ('conference') {
+      <p class="badge badge-conference">Conférence</p>
+    }
+    @case ('sortie') {
+      <p class="badge badge-sortie">Sortie</p>
+    }
+  }
+</article>
