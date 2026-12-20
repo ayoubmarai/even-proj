@@ -1,18 +1,31 @@
 <div class="liste-page">
-
-  <h3> <i class="bi bi-star"></i> Favoris : {{ nbFavori() }}</h3>
+  <div>
+    <input [(ngModel)]="recherche" type="text" />
+    <select [(ngModel)]="categorieCritere">
+      <option selected value="tout">Tout</option>
+      @for (categorie of categories; track categorie) {
+        <option value="{{categorie}}">{{ categorie | titlecase }}</option>
+      }
+    </select>
+    <select [(ngModel)]="triOrdre">
+      <option value="ASC">ASC</option>
+      <option value="DESC">DESC</option>
+    </select>
+    <span>
+      <input [(ngModel)]="triCritere" value="date" type="radio" name="triCritere" id="" /> Date
+      <input [(ngModel)]="triCritere" value="places" type="radio" name="triCritere" id="" /> Places
+      restantes
+    </span>
+  </div>
+  <h3><i class="bi bi-star"></i> Favoris : {{ nbFavori() }}</h3>
   <div class="listes-cartes">
-    @for (event of events() | filter:recherche; track event.id) {
+    @for (
+      event of events() | filter: recherche : categorieCritere | tri: triCritere : triOrdre;
+      track event.id
+    ) {
       <app-carte-evenement (favori)="favoriAjoute($event)" [event]="event" />
     } @empty {
       <p>Aucun événement ne correspond à votre recherche</p>
     }
-  </div>
-  <div>
-      <input [(ngModel)]="recherche" type="text">
-      <select  name="critere" id="critere">
-        <option value="asc">ASC</option>
-        <option value="desc">DESC</option>
-      </select>
   </div>
 </div>

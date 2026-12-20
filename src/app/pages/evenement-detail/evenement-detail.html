@@ -1,1 +1,62 @@
-<p>evenement-detail works!</p>
+@if (event(); as e) {
+  <app-retour-evenement />
+
+  <h2>{{ e.titre }}</h2>
+
+  <h4>Informations générales</h4>
+
+  <p>
+    <i class="bi bi-calendar-event"></i>
+    <strong>Date :</strong> {{ e.date | date: 'EEE d MMM yyyy, HH:mm' }}
+  </p>
+
+  <p>
+    <i class="bi bi-geo-alt"></i>
+    <strong>Lieu :</strong> {{ e.lieu }}
+  </p>
+
+  <p>
+    <i class="bi bi-people"></i>
+    <strong>Club :</strong> {{ e.club }}
+  </p>
+
+  <p>
+    <strong>Tarif :</strong>
+    @if (e.gratuit) {
+      <span class="gratuit"><i class="bi bi-gift"></i> Gratuit</span>
+    } @else {
+      <span class="payant"><i class="bi bi-cash"></i> Payant</span>
+    }
+  </p>
+
+  <p>
+    <strong>Places :</strong>
+    {{ e.capacite - e.placesReservees | etat }}
+  </p>
+
+  <h4>Description</h4>
+  <p class="description">{{ e.description }}</p>
+
+  <h4>Catégorie</h4>
+  @switch (e.categorie) {
+    @case ('atelier') {
+      <span class="badge badge-atelier">Atelier</span>
+    }
+    @case ('competition') {
+      <span class="badge badge-competition">Compétition</span>
+    }
+    @case ('conference') {
+      <span class="badge badge-conference">Conférence</span>
+    }
+    @case ('sortie') {
+      <span class="badge badge-sortie">Sortie</span>
+    }
+  }
+  <div>
+    <a [routerLink]="['/evenements', e.id, 'reserver']" class="reserver-btn">
+      <i class="bi bi-ticket-perforated"></i> Réserver
+    </a>
+  </div>
+} @else {
+  <p>Événement introuvable.</p>
+}

@@ -9,18 +9,18 @@
     flex-direction: row;
     justify-content: space-between;
     height: 25em;
-    border: 2px solid #d1d5db;
+    border: 2px solid #d1e1fa;
     border-radius: 0.7em;
     margin: 1em;
-    padding: 2em;
+    padding: 2em; 
     width: 25em;
-    background-color: white;
+    background-color: #fafcff;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-    transition: 0.2s;
+    transition: 0.2s;   
 }
 
 .event-card:hover {
-    background-color: rgb(250, 250, 250);
+    background-color: #ebf6ff;
 }
 
 .event-text {
@@ -32,7 +32,7 @@
     font-size: 1.2em;
     font-weight: bold;
     margin-bottom: 1em;
-    color: #1f2937;
+    color: #313a46;
 }
 
 .event-text p {
