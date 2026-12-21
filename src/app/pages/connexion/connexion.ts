@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Session } from '../../services/session';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -10,7 +11,7 @@ import { Session } from '../../services/session';
 })
 export class Connexion {
   session = inject(Session)
-
+  router = inject(Router)
   loginForm = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     mdp: new FormControl('', [Validators.required, Validators.minLength(6)]),
@@ -20,7 +21,7 @@ export class Connexion {
     console.log(this.loginForm.value)
     if(this.loginForm.valid){
       this.session.seConnecter(this.loginForm.value.email!, this.loginForm.value.mdp!)
-
+      this.router.navigate(['/evenements'])
       console.log(this.session.user())
     }
   }

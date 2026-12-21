@@ -31,7 +31,7 @@
       <span class="termine-label"> <i class="bi bi-clock-history"></i> Terminé </span>
     }
 
-    <button class="favori-btn" (click)="ajouterFavori()">
+    <button class="favori-btn" (click)="$event.stopPropagation(); ajouterFavori()">
       <i class="bi bi-star"></i> Ajouter aux favoris
     </button>
   </span>

@@ -1,3 +1,5 @@
+<!-- FIXME: Formulaire behi -->
+
 <form [formGroup]="loginForm" (submit)="connecter()">
   <label for="email">Email: </label>
   <input type="email" name="email" formControlName="email" [class.invalid]="loginForm.get('email')?.invalid" />
