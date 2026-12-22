@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Session } from '../../services/session';
 
 @Component({
@@ -10,8 +10,9 @@ import { Session } from '../../services/session';
 })
 export class Entete {
   session  = inject(Session)
-
+  router = inject(Router)
   deconnecter(){
     this.session.seDeconnecter()
+    this.router.navigate(["/evenements"])
   }
 }

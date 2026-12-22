@@ -1,0 +1,53 @@
+form {
+    display: flex;
+    flex-direction: column;
+    width: 25em;
+    margin: 2em auto;
+    padding: 1.5em;
+    border: 1px solid #d1e1fa;
+    border-radius: 8px;
+    background-color: #fafcff;
+}
+
+label {
+    margin-bottom: 0.4em;
+    color: #313a46;
+}
+
+input:not([type="checkbox"]) {
+    padding: 0.6em;
+    margin-bottom: 0.5em;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #85a5ed;
+}
+
+input[type="checkbox"] {
+    accent-color: #6388d5;
+}
+
+.reg {
+    display: flex;
+}
+
+button {
+    padding: 0.6em;
+    border: none;
+    border-radius: 5px;
+    background-color: #85a5ed;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #6388d5;
+}
+
+.error {
+    color: #d52c2c;
+    margin: 0 0 0.8em;
+}

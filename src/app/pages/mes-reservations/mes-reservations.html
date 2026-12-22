@@ -1,1 +1,8 @@
-<p>mes-reservations works!</p>
+
+<div class="container-reservation">
+    @for(res of this.reservationService.mesReservations(); track res.id){
+        <app-reservation-card [reservation]="res"/>
+    }@empty {
+        <p class="error"> Aucune reservation </p>
+    }
+</div>

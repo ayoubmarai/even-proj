@@ -2,17 +2,24 @@
 
 <form [formGroup]="loginForm" (submit)="connecter()">
   <label for="email">Email: </label>
-  <input type="email" name="email" formControlName="email" [class.invalid]="loginForm.get('email')?.invalid" />
-  @if (loginForm.get('email')?.hasError('required') && loginForm.get('email')?.touched) {
-    <p class="error">Email obligatoire.</p>
-  }
+  <input
+    type="email"
+    name="email"
+    formControlName="email"
+    class="name"
+    [class.invalid]="loginForm.get('email')?.invalid"
+  />
+  @if (loginForm.get('email')?.touched) {
+    @if (loginForm.get('email')?.hasError('required')) {
+      <p class="error">Email obligatoire.</p>
+    }
 
-  @if (loginForm.get('email')?.hasError('email') && loginForm.get('email')?.touched) {
-    <p class="error">Format email invalide.</p>
+    @if (loginForm.get('email')?.hasError('email')) {
+      <p class="error">Format email invalide.</p>
+    }
   }
   <br />
-  <label for="mdp">Mot de passe: </label>
+  <label [class.invalid]="loginForm.get('mdp')?.invalid" for="mdp">Mot de passe: </label>
   <input type="mdp" name="mdp" formControlName="mdp" />
-  
   <button type="submit" [disabled]="loginForm.invalid">Submit</button>
 </form>

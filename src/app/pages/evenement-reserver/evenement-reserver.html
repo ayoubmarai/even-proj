@@ -1,55 +1,66 @@
 <app-retour-evenement />
-<div>
-  <form [formGroup]="reserverForm" (submit)="reserver()">
-    <label for="nom">Nom: </label>
-    <input type="text" name="nom" id="nom" formControlName="nom" />
-    @if (reserverForm.get('nom')?.touched && reserverForm.get('nom')?.hasError('required')) {
-      <p class="error">Le nom est obligatoire.</p>
-    }
-    @if (reserverForm.get('nom')?.touched && reserverForm.get('nom')?.hasError('pattern')) {
-      <p class="error">Le nom doit contenir au moins deux mots.</p>
-    }
+@if (!this.event) {
+  <p class="error">Evenement introuvable</p>
+} @else if (this.event.capacite == this.event.placesReservees) {
+  <p class="error">Evenement complet!</p>
+} @else if (this.event.date.getTime() < now) {
+  <p class="error">Evenement passé!</p>
+} @else if(dejaReserve()){
+  <p class="error">Evenement deja reservée!</p>
+} @else {
+  <div>
+    <form [formGroup]="reserverForm" (submit)="reserver()">
+      <label for="nom">Nom: </label>
+      <input type="text" name="nom" id="nom" formControlName="nom" />
+      @if (reserverForm.get('nom')?.touched) {
+        @if (reserverForm.get('nom')?.hasError('required')) {
+          <p class="error">Le nom est obligatoire.</p>
+        }
+        @if (reserverForm.get('nom')?.hasError('pattern')) {
+          <p class="error">Le nom doit contenir au moins deux mots.</p>
+        }
+      }
 
-    <br />
 
-    <label for="tel">Telephone: </label>
-    <input type="tel" name="tel" id="tel" formControlName="tel" />
-    @if (reserverForm.get('tel')?.touched && reserverForm.get('tel')?.hasError('required')) {
-      <p class="error">Le telephone est obligatoire.</p>
-    }
-    @if (reserverForm.get('tel')?.touched && reserverForm.get('tel')?.hasError('pattern')) {
-      <p class="error">Le telephone doit contenir exactement 8 chiffres.</p>
-    }
+      <label for="tel">Telephone: </label>
+      <input type="tel" name="tel" id="tel" formControlName="tel" />
+      @if (reserverForm.get('tel')?.touched) {
+        @if (reserverForm.get('tel')?.hasError('required')) {
+          <p class="error">Le telephone est obligatoire.</p>
+        }
+        @if (reserverForm.get('tel')?.hasError('pattern')) {
+          <p class="error">Le telephone doit contenir exactement 8 chiffres.</p>
+        }
+      }
 
-    <br />
+      <label for="nbPlaces">Nombre de place a reserver: </label>
+      <input type="number" name="nbPlaces" id="nbPlaces" formControlName="nbPlaces" />
+      @if (reserverForm.get('nbPlaces')?.touched) {
+        @if (reserverForm.get('nbPlaces')?.hasError('required')) {
+          <p class="error">Le nombre de places est obligatoire.</p>
+        }
+        @if (reserverForm.get('nbPlaces')?.hasError('min')) {
+          <p class="error">Il faut reserver au moins 1 place.</p>
+        }
+        @if (reserverForm.get('nbPlaces')?.hasError('max')) {
+          <p class="error">Vous ne pouvez pas reserver plus de 4 places.</p>
+        }
+        @if (reserverForm.get('nbPlaces')?.hasError('placesInsuffisantes')) {
+          <p class="error">Places insuffisantes pour cet evenement</p>
+        }
+      }
+      <span class="reg">
+        <label for="reg">J'accepte le reglement du club</label>
+        <input type="checkbox" name="reg" id="reg" formControlName="accepteReg" />
+      </span>
+      @if (
+        reserverForm.get('accepteReg')?.touched &&
+        reserverForm.get('accepteReg')?.hasError('required')
+      ) {
+        <p class="error">Vous devez accepter le reglement.</p>
+      }
 
-    <label for="nbPlaces">Nombre de place a reserver: </label>
-    <input type="number" name="nbPlaces" id="nbPlaces" formControlName="nbPlaces" />
-    @if (
-      reserverForm.get('nbPlaces')?.touched && reserverForm.get('nbPlaces')?.hasError('required')
-    ) {
-      <p class="error">Le nombre de places est obligatoire.</p>
-    }
-    @if (reserverForm.get('nbPlaces')?.touched && reserverForm.get('nbPlaces')?.hasError('min')) {
-      <p class="error">Il faut reserver au moins 1 place.</p>
-    }
-    @if (reserverForm.get('nbPlaces')?.touched && reserverForm.get('nbPlaces')?.hasError('max')) {
-      <p class="error">Vous ne pouvez pas reserver plus de 4 places.</p>
-    }
-
-    <br />
-
-    <label for="reg">J'accepte le reglement du club</label>
-    <input type="checkbox" name="reg" id="reg" formControlName="accepteReg" />
-    @if (
-      reserverForm.get('accepteReg')?.touched &&
-      reserverForm.get('accepteReg')?.hasError('required')
-    ) {
-      <p class="error">Vous devez accepter le reglement.</p>
-    }
-
-    <br />
-
-    <button type="submit">Submit</button>
-  </form>
-</div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+}

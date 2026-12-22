@@ -1,3 +1,54 @@
+form {
+    display: flex;
+    flex-direction: column;
+    width: 22em;
+    margin: 3em auto;
+    padding: 1.5em;
+    border: 1px solid #d1e1fa;
+    border-radius: 8px;
+    background-color: #fafcff;
+}
+
+label {
+    margin-bottom: 0.4em;
+    color: #313a46;
+}
+
+input {
+    padding: 0.6em;
+    margin-bottom: 1em;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #85a5ed;
+}
+
 .invalid {
-    background-color: red;
+    border-color: #d52c2c;
+}
+
+.error {
+    color: #d52c2c;
+    margin: 0 0 0.8em;
+}
+
+button {
+    padding: 0.6em;
+    border: none;
+    border-radius: 5px;
+    background-color: #85a5ed;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #6388d5;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

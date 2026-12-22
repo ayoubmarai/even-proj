@@ -1,0 +1,21 @@
+<article class="event-card">
+  <span class="event-text">
+    <h3>Réservation: {{this.evenementService.getById(reservation().evenementId.toString())?.titre }}</h3>
+
+    <p><i class="bi bi-calendar-event"></i>
+      {{ reservation().dateReservation | date: 'EEE d MMM yyyy, HH:mm' }}
+    </p>
+
+    <p><i class="bi bi-envelope"></i> {{ reservation().email }}</p>
+
+    <p><i class="bi bi-telephone"></i> {{ reservation().telephone }}</p>
+
+    <p><i class="bi bi-people"></i>
+      {{ reservation().nbPlaces }} places
+    </p>
+
+    <button class="annuler-btn" (click)="annuler()">
+      <i class="bi bi-ban"></i> Annuler
+    </button>
+  </span>
+</article>

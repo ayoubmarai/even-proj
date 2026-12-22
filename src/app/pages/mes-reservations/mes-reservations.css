@@ -1,0 +1,4 @@
+.container-reservation {
+    display: flex;
+    flex-wrap: wrap;
+}
