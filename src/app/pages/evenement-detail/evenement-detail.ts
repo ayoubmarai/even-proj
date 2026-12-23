@@ -4,6 +4,8 @@ import { EvenementService } from '../../services/evenementservice';
 import { EtatPipe } from '../../pipes/etat-pipe';
 import { DatePipe } from '@angular/common';
 import { RetourEvenement } from '../../components/retour-evenement/retour-evenement';
+import { ReservationService } from '../../services/reservation-service';
+
 
 @Component({
   imports: [EtatPipe, DatePipe, RouterLink, RetourEvenement],
@@ -15,7 +17,12 @@ import { RetourEvenement } from '../../components/retour-evenement/retour-evenem
 export class EvenementDetail {
   router = inject(Router)
   eventService = inject(EvenementService)
+  reservationService = inject(ReservationService)
   id = input.required<string>();
   event = computed(() => this.eventService.getById(this.id()))
-
+  now = new Date()
+  dejaReserve(): boolean{
+    console.log(this.reservationService.mesReservations())
+    return this.reservationService.mesReservations().some(res => res.evenementId.toString() == this.id())
+  }
 }

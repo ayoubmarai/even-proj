@@ -14,7 +14,7 @@ export class ReservationCard {
   reservation = input.required<Reservation>();
   reservationService = inject(ReservationService)
   evenementService = inject(EvenementService)
-
+  
   annuler(){
     this.reservationService.annulerReservation(this.reservation().id)
   }

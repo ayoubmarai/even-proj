@@ -1,54 +1,66 @@
 .listes-cartes {
-    /* align-content: space-between; */
-    /* justify-items: left; */
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 1em;
+  /* align-content: space-between; */
+  /* justify-items: left; */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1em;
 
-    width: fit-content;
-    max-width: 95%;
-    margin: 0 auto;
+  width: fit-content;
+  max-width: 95%;
+  margin: 0 auto;
 }
 
-.liste-page{
-    display: flex;
-    align-items: center;
-    flex-direction: column;
+.liste-page {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
 }
 
 /* #6388d5 #85a5ed #fafcff #cbd5e1 #313a46*/
-.recherche-container{
+.recherche-container {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.recherche-container input:not([type='radio']):hover {
+  border-color: #6388d5;
+}
+
+.recherche-container input[type='radio'] {
+  accent-color: #6388d5;
+}
+
+.recherche-container select:hover {
+  border-color: #6388d5;
+}
+
+.recherche-container input[type='text'] {
+  padding: 10px;
+  width: 30%;
+  border: 1px solid #acbac7;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.recherche-container select {
+  padding: 10px;
+  background-color: white;
+  border: 1px solid #acbac7;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+.radios {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 1em;
+    gap: 5px;
 }
 
-.recherche-container input:not([type="radio"]):hover{
-    border-color: #6388d5
-}
-
-.recherche-container input[type="radio"]{
-    accent-color: #6388d5;
-}
-
-.recherche-container select:hover{
-    border-color: #6388d5
-}
-
-.recherche-container input[type="text"]{
-    padding: 10px;
-    width: 30%;
-    border: 1px solid #acbac7;
-    border-radius: 5px;
-    transition: 0.2s;
-}
-
-.recherche-container select{
-    padding: 10px;
-    background-color:  white;
-    border: 1px solid #acbac7;
-    border-radius: 4px;
-    transition: 0.2s;
+.radios label{
+    width: fit-content;
 }

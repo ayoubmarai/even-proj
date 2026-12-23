@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { RetourEvenement } from '../../components/retour-evenement/retour-evenement';
 import {
   AbstractControl,
@@ -12,11 +12,11 @@ import {
 import { ReservationService } from '../../services/reservation-service';
 import { Session } from '../../services/session';
 import { EvenementService } from '../../services/evenementservice';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Evenement } from '../../modeles/evenement';
 
 @Component({
-  imports: [RetourEvenement, ReactiveFormsModule],
+  imports: [RetourEvenement, ReactiveFormsModule, RouterLink],
   selector: 'app-evenement-reserver',
   styleUrl: './evenement-reserver.css',
   templateUrl: './evenement-reserver.html',
@@ -27,16 +27,16 @@ export class EvenementReserver implements OnInit {
   session = inject(Session);
   router = inject(Router);
   evenemnetService = inject(EvenementService);
-
+  reservationConfirmee = signal(false)
   event!: Evenement;
 
   now = Date.now()
 
-  nbPlaceValidator(): ValidatorFn {
+  nbPlaceValidator(placeRestantes: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       if (
         this.event &&
-        Number(control.value) > this.event?.capacite! - this.event?.placesReservees!
+        Number(control.value) > placeRestantes
       )
         return { placesInsuffisantes: true };
       return null;
@@ -56,7 +56,7 @@ export class EvenementReserver implements OnInit {
           Validators.required,
           Validators.min(1),
           Validators.max(4),
-          this.nbPlaceValidator(),
+          this.nbPlaceValidator(this.event.capacite - this.event.placesReservees),
         ]),
         accepteReg: new FormControl(false, [Validators.requiredTrue]),
       });
@@ -73,16 +73,13 @@ export class EvenementReserver implements OnInit {
         telephone: this.reserverForm.value.tel!,
         nbPlaces: parseInt(this.reserverForm.value.nbPlaces!),
         evenementId: parseInt(this.id()),
-        id: this.reservationService.idAct,
+        id: this.reservationService.getMaxId(),
       };
       this.reservationService.ajouterReservation(res);
-      this.router.navigate(['/mes-reservations']);
+      this.reservationConfirmee.set(true)
       console.log(res);
     }
   }
 
-  dejaReserve(): boolean{
-    console.log(this.reservationService.mesReservations())
-    return this.reservationService.mesReservations().some(res => res.evenementId.toString() == this.id())
-  }
+  
 }

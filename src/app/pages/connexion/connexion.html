@@ -21,5 +21,8 @@
   <br />
   <label [class.invalid]="loginForm.get('mdp')?.invalid" for="mdp">Mot de passe: </label>
   <input type="mdp" name="mdp" formControlName="mdp" />
+  @if(erreurLogin()){
+    <p class="error">Email ou mot de passe incorrecte</p>
+  }
   <button type="submit" [disabled]="loginForm.invalid">Submit</button>
 </form>

@@ -1,0 +1,82 @@
+<app-retour-evenement />
+
+<form [formGroup]="evenementForm" (ngSubmit)="ajouterEvenement()">
+
+  <label for="titre">Titre :</label>
+  <input formControlName="titre" type="text" id="titre" formControlName="titre" />
+  @if(evenementForm.get("titre")?.touched){
+    @if(evenementForm.get("titre")?.hasError("required")){
+      <p class="error">Le titre est obligatoire</p>
+    }
+    @if(evenementForm.get("titre")?.hasError("minlength")){
+      <p class="error">Le titre doit avoir au moins 5 caractéres</p>
+    }
+    @if(evenementForm.get("titre")?.hasError("maxlength")){
+      <p class="error">Le titre ne peut pas depasser 60 caractéres</p>
+    }
+  }
+
+  <label for="description">Description :</label>
+  <textarea formControlName="description" id="description" formControlName="description"></textarea>
+  @if(evenementForm.get("description")?.touched){
+    @if(evenementForm.get("description")?.hasError("required")){
+      <p class="error">La description est obligatoire</p>
+    }
+
+    @if(evenementForm.get("description")?.hasError("minlength")){
+      <p class="error">Le description doit avoir au moins 20 caractéres</p>
+    }
+  }
+  <label for="categorie">Catégorie :</label>
+  <select formControlName="categorie" id="categorie" formControlName="categorie">
+    <option value="atelier">Atelier</option>
+    <option value="conference">Conférence</option>
+    <option value="competition">Compétition</option>
+    <option value="sortie">Sortie</option>
+  </select>
+
+  <label for="club">Club :</label>
+  <input formControlName="club" type="text" id="club" formControlName="club" />
+  @if(evenementForm.get("club")?.touched){
+    @if(evenementForm.get("club")?.hasError("required")){
+      <p class="error">Le club est obligatoire</p>
+    }
+  }
+
+  <label for="date">Date :</label>
+  <input formControlName="date" type="datetime-local" id="date" formControlName="date" />
+  @if(evenementForm.get("date")?.touched){
+    @if(evenementForm.get("date")?.hasError("required")){
+      <p class="error">La date est obligatoire</p>
+    }
+
+    @if(evenementForm.get("date")?.hasError("datePasse")){
+      <p class="error">Cette date est deja passée</p>
+    }
+  }
+
+  <label for="lieu">Lieu :</label>
+  <input formControlName="lieu" type="text" id="lieu" formControlName="lieu" />
+  @if(evenementForm.get("lieu")?.touched){
+    @if(evenementForm.get("lieu")?.hasError("required")){
+      <p class="error">Le lieu est obligatoire</p>
+    }
+  }
+
+  <label for="capacite">Capacité :</label>
+  <input formControlName="capacite" type="number" id="capacite" formControlName="capacite" />
+  @if(evenementForm.get("capacite")?.touched){
+    @if(evenementForm.get("capacite")?.hasError("required")){
+      <p class="error">Le capacite est obligatoire</p>
+    }
+
+    @if(evenementForm.get("capacite")?.hasError("min")){
+      <p class="error">Au moins 5 places</p>
+    }
+  }
+  <label for="gratuit">Gratuit :</label>
+  <input formControlName="gratuit" type="checkbox" id="gratuit" formControlName="gratuit" />
+
+  <button type="submit">Confirm</button>
+
+</form>

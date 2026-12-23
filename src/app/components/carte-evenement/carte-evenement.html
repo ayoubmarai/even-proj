@@ -1,23 +1,28 @@
-<article class="event-card" [routerLink]="['/evenements/', event().id]" [class.termine]="estPasse()">
+<article
+  class="event-card"
+  [routerLink]="['/evenements/', event().id]"
+  [class.termine]="estPasse()"
+>
   <span class="event-text">
-    <h3>{{ event().titre}}</h3>
+    <h3>{{ event().titre }}</h3>
 
     <p><i class="bi bi-calendar-event"></i> {{ event().date | date: 'EEE d MMM yyyy, HH:mm' }}</p>
     <p><i class="bi bi-geo-alt"></i> {{ event().lieu }}</p>
     <p><i class="bi bi-building"></i> {{ event().club }}</p>
     <p>
-      @switch(event().capacite - event().placesReservees){
-        @case(0){
-          <i class="bi bi-ban"></i> 
+      @switch (event().capacite - event().placesReservees) {
+        @case (0) {
+          <i class="bi bi-ban"></i>
         }
-        @case(1){
-          <i class="bi bi-person"></i> 
+        @case (1) {
+          <i class="bi bi-person"></i>
         }
         @default {
-          <i class="bi bi-people"></i> 
+          <i class="bi bi-people"></i>
         }
       }
-      {{ event().capacite - event().placesReservees | etat }}</p>
+      {{ event().capacite - event().placesReservees | etat }}
+    </p>
 
     <p>
       @if (event().gratuit) {
@@ -30,10 +35,14 @@
     @if (estPasse()) {
       <span class="termine-label"> <i class="bi bi-clock-history"></i> Terminé </span>
     }
-
-    <button class="favori-btn" (click)="$event.stopPropagation(); ajouterFavori()">
-      <i class="bi bi-star"></i> Ajouter aux favoris
-    </button>
+    <span class="container-btn">
+      <button class="favori-btn" (click)="$event.stopPropagation(); ajouterFavori()">
+        <i class="bi bi-star"></i> Ajouter aux favoris
+      </button>
+      @if (session.user()?.role == 'organisateur') {
+        <button class="annuler-btn" (click)="$event.stopPropagation(); annuler()"><i class="bi bi-ban"></i> Annuler</button>
+      }
+    </span>
   </span>
 
   @switch (event().categorie) {

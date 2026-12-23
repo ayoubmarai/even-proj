@@ -1,4 +1,4 @@
-export type Categorie = 'atelier' | 'conference' | 'competition' | 'sortie';
+export type Categorie = 'atelier' | 'conference' | 'competition' | 'sortie' | 'formation';
 export interface Evenement {
   id: number;
   titre: string;

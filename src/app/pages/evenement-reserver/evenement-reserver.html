@@ -1,15 +1,16 @@
 <app-retour-evenement />
 @if (!this.event) {
   <p class="error">Evenement introuvable</p>
+} @else if (reservationConfirmee()) {
+  <p class="confirme" style="margin: 25px">Reservation confirmer</p>
 } @else if (this.event.capacite == this.event.placesReservees) {
   <p class="error">Evenement complet!</p>
 } @else if (this.event.date.getTime() < now) {
   <p class="error">Evenement passé!</p>
-} @else if(dejaReserve()){
-  <p class="error">Evenement deja reservée!</p>
 } @else {
   <div>
     <form [formGroup]="reserverForm" (submit)="reserver()">
+      <h3>{{ event.titre }}</h3>
       <label for="nom">Nom: </label>
       <input type="text" name="nom" id="nom" formControlName="nom" />
       @if (reserverForm.get('nom')?.touched) {
@@ -20,7 +21,6 @@
           <p class="error">Le nom doit contenir au moins deux mots.</p>
         }
       }
-
 
       <label for="tel">Telephone: </label>
       <input type="tel" name="tel" id="tel" formControlName="tel" />
@@ -55,7 +55,7 @@
       </span>
       @if (
         reserverForm.get('accepteReg')?.touched &&
-        reserverForm.get('accepteReg')?.hasError('required')
+        reserverForm.get('accepteReg')?.hasError('requiredTrue')
       ) {
         <p class="error">Vous devez accepter le reglement.</p>
       }

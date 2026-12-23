@@ -1,9 +1,14 @@
+
 <article class="event-card">
   <span class="event-text">
     <h3>Réservation: {{this.evenementService.getById(reservation().evenementId.toString())?.titre }}</h3>
 
     <p><i class="bi bi-calendar-event"></i>
-      {{ reservation().dateReservation | date: 'EEE d MMM yyyy, HH:mm' }}
+      Reservé le: {{ reservation().dateReservation | date: 'EEE d MMM yyyy, HH:mm' }}
+    </p>
+
+    <p><i class="bi bi-calendar-event"></i>
+      Date evenement: {{ this.evenementService.getById(reservation().evenementId.toString())?.date | date: 'EEE d MMM yyyy, HH:mm' }}
     </p>
 
     <p><i class="bi bi-envelope"></i> {{ reservation().email }}</p>

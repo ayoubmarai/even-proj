@@ -1,13 +1,19 @@
-
-.retour-btn{
-    background-color: #768dc8;
+.retour-btn {
+    background-color: #81a3fa;
     color: white;
     font-weight: bold;
-    transition: 0.2s;
+    margin-left: 10px;
+    padding: 4px 8px;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .retour-btn:hover {
-    background-color: #5f729d;
+    background-color: #6174a2;
+}
+
+.retour-btn i {
+    margin-right: 5px;
 }
