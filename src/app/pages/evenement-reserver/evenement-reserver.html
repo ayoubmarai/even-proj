@@ -55,7 +55,7 @@
       </span>
       @if (
         reserverForm.get('accepteReg')?.touched &&
-        reserverForm.get('accepteReg')?.hasError('requiredTrue')
+        reserverForm.get('accepteReg')?.hasError('required')
       ) {
         <p class="error">Vous devez accepter le reglement.</p>
       }

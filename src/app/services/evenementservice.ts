@@ -39,6 +39,15 @@ export class EvenementService {
     this.sauvgarder();
   }
 
+
+  modifierEvenement(id: string, event: Evenement) {
+  this.events.update(evenements =>
+    evenements.map(e =>
+      e.id.toString() == id ? Object.assign(e, event) : e
+    )
+  );
+  this.sauvgarder();
+}
   charger() {
     try {
       let resultat: Evenement[] = JSON.parse(localStorage.getItem('evenement') || '[]');

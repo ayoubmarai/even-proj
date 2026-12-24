@@ -1,1 +1,4 @@
-<p>organisateur-modifier works!</p>
+<app-form-evenement [eventId]="id()" (evenement)="evenementResultat($event)"/>
+@if(error()){
+    <p class="error">La capacite ne peut pas etre inferieure au places deja reservées</p>
+}

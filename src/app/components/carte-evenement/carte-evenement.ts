@@ -30,4 +30,5 @@ export class CarteEvenement {
     if(confirm("Retirer cette evenement?"))
       this.eventService.retirerEvenement(this.event().id.toString());
   }
+
 }

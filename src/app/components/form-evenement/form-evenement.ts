@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, inject, input, OnInit, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { RetourEvenement } from '../retour-evenement/retour-evenement';
@@ -7,27 +7,41 @@ import { EvenementService } from '../../services/evenementservice';
 import { TitleCasePipe } from '@angular/common';
 import { dateFuture } from './dateFuture.validator';
 
-
 @Component({
   imports: [ReactiveFormsModule, RetourEvenement, TitleCasePipe],
   selector: 'app-form-evenement',
   styleUrl: './form-evenement.css',
   templateUrl: './form-evenement.html',
 })
-export class FormEvenement {
-  evenement = output<Evenement>()
-  evenementService = inject(EvenementService)
+export class FormEvenement implements OnInit {
+  evenement = output<Evenement>();
+  evenementService = inject(EvenementService);
+  eventId = input<string>();
+  evenementForm!: FormGroup;
 
-  evenementForm = new FormGroup({
-    titre: new FormControl('', [Validators.required, Validators.minLength(5), Validators.maxLength(60)]),
-    description: new FormControl('', [Validators.required,  Validators.minLength(20)]),
-    categorie: new FormControl<Categorie>('atelier', [Validators.required]),
-    club: new FormControl('', [Validators.required]),
-    date: new FormControl(new Date(), [Validators.required, dateFuture]),
-    lieu: new FormControl('', [Validators.required]),
-    capacite: new FormControl(1, [Validators.required, Validators.min(5)]),
-    gratuit: new FormControl(false)
-  });
+  ngOnInit(): void {
+    let eventBase = this.evenementService.getById(this.eventId()!);
+    console.log(eventBase, this.eventId())
+    this.evenementForm = new FormGroup({
+      titre: new FormControl(eventBase?.titre ?? '', [
+        Validators.required,
+        Validators.minLength(5),
+        Validators.maxLength(60),
+      ]),
+      description: new FormControl(eventBase?.description ?? '', [
+        Validators.required,
+        Validators.minLength(20),
+      ]),
+      categorie: new FormControl<Categorie>(eventBase?.categorie ?? 'atelier', [
+        Validators.required,
+      ]),
+      club: new FormControl(eventBase?.club ?? '', [Validators.required]),
+      date: new FormControl(eventBase?.date ?? new Date(), [Validators.required, dateFuture]),
+      lieu: new FormControl(eventBase?.lieu ?? '', [Validators.required]),
+      capacite: new FormControl(eventBase?.capacite ?? 1, [Validators.required, Validators.min(5)]),
+      gratuit: new FormControl(eventBase?.gratuit ?? false),
+    });
+  }
 
   ajouterEvenement() {
     if (this.evenementForm.invalid) {
@@ -47,10 +61,10 @@ export class FormEvenement {
       lieu: valeur.lieu!,
       capacite: valeur.capacite!,
       placesReservees: 0,
-      gratuit: valeur.gratuit!
+      gratuit: valeur.gratuit!,
     };
 
     console.log(event);
-    this.evenement.emit(event)
+    this.evenement.emit(event);
   }
 }

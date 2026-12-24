@@ -106,6 +106,26 @@
     color: inherit;
 }
 
+.modifier-btn {
+  align-self: flex-end;
+  padding: 0.5em 0.9em;
+  border: 1px solid;
+  background-color: #cbefff;
+  border-radius: 6px;
+  color: #24a7e4;
+  border-color: #2fb3f0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.modifier-btn:hover {
+    background-color: #a0e1ff;
+}
+.modifier-btn i {
+    color: inherit;
+}
+
 .favori-btn {
     align-self: flex-start;
     padding: 0.5em 0.9em;

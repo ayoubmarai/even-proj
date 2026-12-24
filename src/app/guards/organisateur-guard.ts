@@ -10,7 +10,7 @@ export const organisateurGuard: CanActivateFn = (route, state) => {
     return true
 
   if(session.connecte())
-    return router.createUrlTree(['/evenements'])
+    return router.createUrlTree(['/evenements'], {queryParams: {retour: state.url}})
 
-  return router.createUrlTree(['/connexion']);
+  return router.createUrlTree(['/connexion'], {queryParams: {retour: state.url}});
 };

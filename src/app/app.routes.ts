@@ -38,6 +38,12 @@ export const routes: Routes = [
     canActivate: [organisateurGuard]
   },
   {
+    path: 'organisateur/:id/modifier',
+    loadComponent: () =>
+      import('./pages/organisateur-modifier/organisateur-modifier').then(m => m.OrganisateurModifier),
+    canActivate: [organisateurGuard]
+  },
+  {
     path: 'connexion',
     loadComponent: () =>
       import('./pages/connexion/connexion').then(m => m.Connexion)

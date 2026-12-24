@@ -16,7 +16,14 @@
     <a (click)="deconnecter()" routerLinkActive="active" class="link">
       <i class="bi"></i> Se deconnecter
     </a>
-    <h3><i class="bi bi-person"></i> {{ session.user()!.nom }}</h3>
+    <h3>
+      @if(session.user()!.role == "organisateur"){
+        <i class="bi bi-lock"></i> 
+      } @else {
+        <i class="bi bi-person"></i> 
+        
+      }
+      {{ session.user()!.nom }}</h3>
   } @else {
     <a routerLink="/mes-reservations" routerLinkActive="active" class="link">
       <i class="bi"></i> Mes reservations

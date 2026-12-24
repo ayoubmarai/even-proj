@@ -41,6 +41,7 @@
       </button>
       @if (session.user()?.role == 'organisateur') {
         <button class="annuler-btn" (click)="$event.stopPropagation(); annuler()"><i class="bi bi-ban"></i> Annuler</button>
+        <button class="modifier-btn" [routerLink]="['/organisateur/', event().id, 'modifier']" (click)="$event.stopPropagation();"><i class="bi bi-pencil"></i> Modifier</button>
       }
     </span>
   </span>
