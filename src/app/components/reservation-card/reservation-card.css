@@ -5,7 +5,7 @@
 .event-card {
   display: flex;
   flex-direction: row;
-  height: 20em;
+  height: 25em;
   border: 2px solid #d1e1fa;
   border-radius: 0.7em;
   margin: 1em;

@@ -13,4 +13,12 @@ export const UTILISATEURS = [
     user: { email: 'prof1@gmail.com', nom: 'Rafiq', role: 'organisateur' } as Utilisateur,
     mdp: '123456'
   },
+  {
+    user: { email: 'etudiant@iset.tn', nom: 'Sami', role: 'etudiant' } as Utilisateur,
+    mdp: 'etudiant123'
+  },
+  {
+    user: { email: 'club@iset.tn', nom: 'Club', role: 'organisateur' } as Utilisateur,
+    mdp: 'club123'
+  },
 ];

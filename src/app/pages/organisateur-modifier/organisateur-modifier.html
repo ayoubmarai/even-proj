@@ -1,3 +1,5 @@
+<app-retour-evenement />
+<h3>Modifier un evenement</h3>
 <app-form-evenement [eventId]="id()" (evenement)="evenementResultat($event)"/>
 @if(error()){
     <p class="error">La capacite ne peut pas etre inferieure au places deja reservées</p>

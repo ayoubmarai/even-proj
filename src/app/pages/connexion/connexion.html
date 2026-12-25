@@ -1,4 +1,4 @@
-<!-- FIXME: Formulaire behi -->
+
 
 <form [formGroup]="loginForm" (submit)="connecter()">
   <label for="email">Email: </label>
@@ -20,7 +20,7 @@
   }
   <br />
   <label [class.invalid]="loginForm.get('mdp')?.invalid" for="mdp">Mot de passe: </label>
-  <input type="mdp" name="mdp" formControlName="mdp" />
+  <input type="password" name="mdp" formControlName="mdp" />
   @if(erreurLogin()){
     <p class="error">Email ou mot de passe incorrecte</p>
   }

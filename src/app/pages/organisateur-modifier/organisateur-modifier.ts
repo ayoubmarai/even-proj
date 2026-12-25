@@ -3,9 +3,10 @@ import { FormEvenement } from '../../components/form-evenement/form-evenement';
 import { Evenement } from '../../modeles/evenement';
 import { EvenementService } from '../../services/evenementservice';
 import { Router } from '@angular/router';
+import { RetourEvenement } from '../../components/retour-evenement/retour-evenement';
 
 @Component({
-  imports: [FormEvenement],
+  imports: [FormEvenement, RetourEvenement],
   selector: 'app-organisateur-modifier',
   styleUrl: './organisateur-modifier.css',
   templateUrl: './organisateur-modifier.html',

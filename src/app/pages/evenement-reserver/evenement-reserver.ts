@@ -48,7 +48,6 @@ export class EvenementReserver implements OnInit {
       this.reserverForm = new FormGroup({
         nom: new FormControl(this.session.user()?.nom, [
           Validators.required,
-          //FIXME regex n7esha ghalta
           Validators.pattern(/^[a-zA-ZÀ-ÿ]+(?:\s+[a-zA-ZÀ-ÿ]+)+$/),
         ]),
         tel: new FormControl('', [Validators.required, Validators.pattern(/^[0-9]{8}$/)]),

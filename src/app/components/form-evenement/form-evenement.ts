@@ -8,7 +8,7 @@ import { TitleCasePipe } from '@angular/common';
 import { dateFuture } from './dateFuture.validator';
 
 @Component({
-  imports: [ReactiveFormsModule, RetourEvenement, TitleCasePipe],
+  imports: [ReactiveFormsModule],
   selector: 'app-form-evenement',
   styleUrl: './form-evenement.css',
   templateUrl: './form-evenement.html',
